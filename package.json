@@ -1,25 +1,41 @@
 {
-	"name": "nuxt-cloudflare-template",
-	"type": "module",
-	"private": true,
-	"scripts": {
-		"build": "nuxt build",
-		"dev": "nuxt dev",
-		"generate": "nuxt generate",
-		"preview": "pnpm run build && wrangler dev",
-		"postinstall": "nuxt prepare",
-		"deploy": "pnpm run build && wrangler deploy",
-		"cf-typegen": "wrangler types"
-	},
-	"dependencies": {
-		"nuxt": "^4.2.1",
-		"vue": "^3.5.25",
-		"vue-router": "^4.6.3"
-	},
-	"devDependencies": {
-		"h3": "2.0.1-rc.6",
-		"nitro-cloudflare-dev": "^0.2.2",
-		"nitropack": "^2.12.9",
-		"wrangler": "^4.53.0"
-	}
+    "name": "nuxt-cloudflare-template",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "build": "nuxt build",
+        "dev": "nuxt dev",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "generate": "nuxt generate",
+        "preview": "pnpm run build && wrangler dev",
+        "postinstall": "nuxt prepare",
+        "deploy": "pnpm run build && wrangler deploy",
+        "cf-typegen": "wrangler types"
+    },
+    "dependencies": {
+        "@nuxt/eslint": "1.11.0",
+        "@nuxt/icon": "2.1.0",
+        "@tailwindcss/vite": "^4.1.17",
+        "dotenv": "^17.2.3",
+        "drizzle-orm": "^0.45.0",
+        "drizzle-zod": "^0.8.3",
+        "nuxt": "^4.2.1",
+        "tailwindcss": "^4.1.17",
+        "vue": "^3.5.25",
+        "vue-router": "^4.6.3",
+        "zod": "^4.1.13"
+    },
+    "devDependencies": {
+        "@antfu/eslint-config": "^6.5.1",
+        "@iconify-json/tabler": "^1.2.23",
+        "@types/node": "^24.10.1",
+        "drizzle-kit": "^0.31.8",
+        "eslint": "^9.39.1",
+        "eslint-plugin-format": "^1.1.0",
+        "h3": "2.0.1-rc.6",
+        "nitro-cloudflare-dev": "^0.2.2",
+        "nitropack": "^2.12.9",
+        "wrangler": "^4.53.0"
+    }
 }
