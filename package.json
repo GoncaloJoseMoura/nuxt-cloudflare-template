@@ -11,15 +11,27 @@
         "preview": "pnpm run build && wrangler dev",
         "postinstall": "nuxt prepare",
         "deploy": "pnpm run build && wrangler deploy",
-        "cf-typegen": "wrangler types"
+        "cf-typegen": "wrangler types",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "drizzle-kit migrate",
+        "db:migrate:local": "wrangler d1 migrations apply <DATABASE_NAME> --local",
+        "db:studio": "drizzle-kit studio",
+        "db:studio:local": "drizzle-kit studio --config=drizzle.config.local.ts"
     },
     "dependencies": {
+        "@aws-sdk/client-s3": "^3.948.0",
         "@nuxt/eslint": "1.11.0",
+        "@nuxt/fonts": "0.12.1",
         "@nuxt/icon": "2.1.0",
+        "@oslojs/crypto": "^1.0.1",
+        "@oslojs/encoding": "^1.1.0",
+        "@paralleldrive/cuid2": "^3.0.4",
         "@tailwindcss/vite": "^4.1.17",
+        "arctic": "^3.7.0",
         "dotenv": "^17.2.3",
         "drizzle-orm": "^0.45.0",
         "drizzle-zod": "^0.8.3",
+        "lucide-vue-next": "^0.560.0",
         "nuxt": "^4.2.1",
         "tailwindcss": "^4.1.17",
         "vue": "^3.5.25",
@@ -29,7 +41,9 @@
     "devDependencies": {
         "@antfu/eslint-config": "^6.5.1",
         "@iconify-json/tabler": "^1.2.23",
+        "@types/better-sqlite3": "^7.6.13",
         "@types/node": "^24.10.1",
+        "better-sqlite3": "^12.5.0",
         "drizzle-kit": "^0.31.8",
         "eslint": "^9.39.1",
         "eslint-plugin-format": "^1.1.0",
@@ -37,5 +51,13 @@
         "nitro-cloudflare-dev": "^0.2.2",
         "nitropack": "^2.12.9",
         "wrangler": "^4.53.0"
+    },
+    "pnpm": {
+        "ignoredBuiltDependencies": [
+            "better-sqlite3"
+        ],
+        "onlyBuiltDependencies": [
+            "better-sqlite3"
+        ]
     }
 }

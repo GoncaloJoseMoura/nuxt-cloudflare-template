@@ -4,11 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
     compatibilityDate: "2025-07-15",
     devtools: { enabled: true },
-    css: ['./app/assets/css/main.css'],
+    css: ["./app/assets/css/main.css"],
     vite: {
-      plugins: [
-        tailwindcss(),
-      ],
+        plugins: [tailwindcss()],
     },
 
     nitro: {
@@ -26,5 +24,14 @@ export default defineNuxtConfig({
         },
     },
 
-    modules: ["nitro-cloudflare-dev", "@nuxt/eslint", "@nuxt/icon"],
+    fonts: {
+        provider: "google",
+    },
+
+    modules: [
+        "nitro-cloudflare-dev",
+        "@nuxt/eslint",
+        "@nuxt/icon",
+        "@nuxt/fonts",
+    ],
 });

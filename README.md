@@ -10,13 +10,29 @@ Make sure to install dependencies:
 pnpm install
 ```
 
-## Development Server
+## Development
 
 Start the development server on `http://localhost:3000`:
 
 ```bash
 pnpm dev
 ```
+
+Create a D1 Database
+
+```bash
+pnpm dlx wrangler@latest d1 create <Database Name>
+```
+
+Change db:migrate:local package.json database name
+
+Create a R2 File Storage Bucket
+
+```bash
+wrangler r2 bucket create <Bucket Name>
+```
+
+
 
 ## Production
 
@@ -32,18 +48,5 @@ Locally preview production build:
 pnpm preview
 ```
 
-Search [icons](https://icones.js.org)
-
-Create a D1 Database
-
-```bash
-pnpm dlx wrangler@latest d1 create <Database Name>
-```
-
-Create a R2 File Storage Bucket
-
-```bash
-wrangler r2 bucket create <Bucket Name>
-```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
